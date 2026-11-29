@@ -1,0 +1,16 @@
+.history { border-top: 1px solid #cddbd7; padding-top: 2.5rem; }
+.heading { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; }
+.heading > div { max-width: 46rem; }
+.heading > a { min-height: 44px; display: inline-flex; align-items: center; }
+.filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.75rem; }
+.filters button { min-height: 44px; padding: .65rem 1.1rem; border: 1px solid #8ba8a1; border-radius: 999px; color: #143e3b; background: white; font-weight: 700; cursor: pointer; }
+.filters button:hover { background: #e4f2eb; }
+.filters button[aria-pressed="true"] { color: #fff; background: #174b46; border-color: #174b46; }
+.filters button:focus-visible { outline: 3px solid #087f76; outline-offset: 3px; }
+.count { margin-block: 1rem; color: #47625c; font-size: .9rem; }
+.cards { display: grid; gap: 1rem; list-style: none; padding: 0; }
+.cards li { min-width: 0; padding: 1.5rem; border: 1px solid #d1dfd9; border-radius: 1.1rem; background: linear-gradient(145deg, #fff, #eef5ee); box-shadow: 0 6px 20px #123a3205; }
+.field { display: inline-block; padding: .3rem .65rem; border-radius: .4rem; background: #dcecd9; color: #204e3a; font-size: .85rem; font-weight: 800; }
+.cards h3 { margin-block: 1rem .75rem; color: #153c38; font-size: 1.12rem; line-height: 1.6; font-weight: 800; word-break: keep-all; overflow-wrap: anywhere; }
+.cards li > p:last-child { color: #415651; line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
+@media (min-width: 44rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

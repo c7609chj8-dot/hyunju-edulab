@@ -1,16 +1,20 @@
 import { pageMetadata } from "../seo";
 import Link from "next/link";
 import { portfolioCases } from "./cases";
+import TeachingHistory from "./teaching-history";
 
-export const metadata = pageMetadata("/portfolio", "포트폴리오 | 현주에듀랩", "현주에듀랩 홈페이지 구축과 초등 교육자료 준비 사례의 작업 내용, 결과와 현재 공개 범위를 소개합니다.");
+export const metadata = pageMetadata("/portfolio", "포트폴리오 | 현주에듀랩", "유치원·학교·기업의 주요 출강 이력과 현주에듀랩 홈페이지·교육자료 제작 사례를 소개합니다.");
 
 export default function PortfolioPage() {
   return (
     <article className="shell section content-page">
       <p className="eyebrow">PORTFOLIO</p>
       <h1>포트폴리오</h1>
-      <p className="page-lead">교육 프로그램을 탐색하는 홈페이지와 수업에 활용할 자료 구성 사례를 소개합니다.</p>
-      <p className="materials-note">홈페이지 구축과 교육자료 구성 사례를 공개합니다. 아래 사례는 출강 실적이 아닌 제작 사례입니다.</p>
+      <p className="page-lead">대상별 주요 출강 이력과 교육을 연결하는 제작 사례를 소개합니다.</p>
+      <TeachingHistory />
+      <section className="about-section" aria-labelledby="production-cases-title">
+      <h2 id="production-cases-title">홈페이지·교육자료 제작 사례</h2>
+      <p className="materials-note">아래는 출강 이력과 구분한 홈페이지·교육자료 제작 사례입니다.</p>
       <ul className="program-grid program-grid-detailed section-action">
         {portfolioCases.map((item) => (
           <li key={item.slug} id={item.slug}>
@@ -26,6 +30,7 @@ export default function PortfolioPage() {
           </li>
         ))}
       </ul>
+      </section>
       <section className="about-section" aria-labelledby="portfolio-next-title">
         <h2 id="portfolio-next-title">교육 의뢰를 준비하고 계신가요?</h2>
         <p>전문 분야와 교육 프로그램을 살펴보고 대상과 필요한 주제를 정리해보세요.</p>

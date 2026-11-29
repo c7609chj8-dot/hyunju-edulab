@@ -40,3 +40,63 @@ export const portfolioCases = [
     ],
   },
 ];
+
+// 공개 출강 이력: 사용자가 제공한 기관명과 교육 범위. 날짜·성과는 추가하지 않는다.
+export const teachingHistory = [
+  {
+    "id": "kindergarten",
+    "group": "early",
+    "field": "유치원",
+    "institutions": "부산 새결유치원 · 울산 상안유치원 등",
+    "topic": "화재·지진 대피훈련 및 유아 응급처치·심폐소생술 교육"
+  },
+  {
+    "id": "elementary",
+    "group": "early",
+    "field": "초등학교",
+    "institutions": "부산 공덕초등학교 · 문경 점촌북초등학교 등",
+    "topic": "재난·생활·교통안전교육 및 참여형 안전 퀴즈·역할극"
+  },
+  {
+    "id": "middle",
+    "group": "school",
+    "field": "중학교",
+    "institutions": "부산 성산중학교 · 부산 정관중학교 등",
+    "topic": "청소년 생활·교통안전 및 학교폭력 예방 교육"
+  },
+  {
+    "id": "high",
+    "group": "school",
+    "field": "고등학교",
+    "institutions": "부산기계공업고등학교 · 부산 금명여자고등학교 등",
+    "topic": "예비 기술인·고등학생 산업안전 및 현장 사고 예방 교육"
+  },
+  {
+    "id": "gifted",
+    "group": "school",
+    "field": "영재학교",
+    "institutions": "한국과학영재학교",
+    "topic": "실험·학교 생활 연계 재난·안전 예방 맞춤 교육"
+  },
+  {
+    "id": "special",
+    "group": "school",
+    "field": "특수학교",
+    "institutions": "부산배화학교 · 부산솔빛학교",
+    "topic": "학생 눈높이 맞춤형 재난·생활 안전교육"
+  },
+  {
+    "id": "workplace",
+    "group": "business",
+    "field": "기업·현장",
+    "institutions": "산청 영록건설 · 롯데건설 등",
+    "topic": "건설·제조 현장 근로자 산업안전보건 및 위험성평가 교육"
+  },
+  {
+    "id": "business-ai",
+    "group": "business",
+    "field": "기업 AI 교육",
+    "institutions": "부산 메리츠화재 등",
+    "topic": "임직원·실무자 대상 업무 적용형 AI 활용교육"
+  }
+] as const;
