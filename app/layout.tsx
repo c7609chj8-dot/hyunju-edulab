@@ -46,7 +46,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="shell footer-inner">
             <div>
               <Brand />
-              <p className="footer-description">학교·교육기관·기업을 위한<br />안전·환경·AI 활용 교육</p>
+              <p className="footer-description">학교·교육기관·기업을 위한 <br />안전·환경·AI 활용 교육</p>
             </div>
             <nav className="footer-links" aria-label="하단 메뉴">
               {siteLinks.map(({ href, label }) => (

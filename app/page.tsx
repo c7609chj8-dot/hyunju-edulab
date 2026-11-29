@@ -30,10 +30,8 @@ export default function Home() {
             학교·교육기관·기업을 위한 안전교육과 AI 활용교육. 최현주 강사가 대상과 현장에 맞는 참여형 수업을 설계합니다.
           </p>
           <div className="home-hero-actions">
-            <a className="home-primary-button" href={siteContact.phoneHref}>전화 상담 <span aria-hidden="true">→</span></a>
-            <Link className="home-text-link" href="/contact">강의 문의 안내 <span aria-hidden="true">→</span></Link>
+            <Link className="home-primary-button" href="/contact">강의·교육 문의 <span aria-hidden="true">→</span></Link>
             <Link className="home-text-link" href="/education">교육 프로그램 보기 <span aria-hidden="true">↗</span></Link>
-            <Link className="home-text-link" href="/signup">회원가입 <span aria-hidden="true">→</span></Link>
           </div>
           <p className="home-hero-caption">현장의 경험을 AI로 연결하고, 교육의 가치를 미래로 확장합니다.</p>
         </div>
@@ -59,7 +57,7 @@ export default function Home() {
         <div className="shell">
           <div className="home-section-heading">
             <p className="home-kicker">EDUCATION PROGRAMS</p>
-            <h2 id="programs-title">대상에 맞는 주제를<br />현장 언어로 풀어냅니다.</h2>
+            <h2 id="programs-title">대상에 맞는 주제를 <br />현장 언어로 풀어냅니다.</h2>
             <p>교육의 목표와 참여자의 상황을 먼저 살피고, 실제 행동으로 이어지는 활동을 구성합니다.</p>
           </div>
           <ul className="home-program-grid">
@@ -84,7 +82,7 @@ export default function Home() {
         <div className="shell home-learning-lab-inner">
           <div className="home-learning-lab-copy">
             <p className="home-kicker">LEARNING LAB</p>
-            <h2 id="learning-lab-title">배움이 끝난 뒤,<br />현장에서 바로 쓸 수 있도록.</h2>
+            <h2 id="learning-lab-title">배움이 끝난 뒤, <br />현장에서 바로 쓸 수 있도록.</h2>
             <p>강의실 안의 이해가 실제 생활과 업무의 판단으로 이어지도록, 관찰·토의·실습의 순서를 설계합니다.</p>
             <Link className="home-dark-link" href="/about">강사와 교육 방식 보기 <span aria-hidden="true">→</span></Link>
           </div>
@@ -115,7 +113,7 @@ export default function Home() {
           </figure>
           <div className="home-studio-copy">
             <p className="home-kicker">DIGITAL PRACTICE</p>
-            <h2 id="studio-title">교육의 경험을<br />디지털 도구로 넓힙니다.</h2>
+            <h2 id="studio-title">교육의 경험을 <br />디지털 도구로 넓힙니다.</h2>
             <p>수업 준비, 자료 구성, 반복되는 교육 업무까지. 필요한 범위를 함께 확인하고 적용 가능한 방식부터 제안합니다.</p>
             <div className="home-studio-links">
               {digitalServices.map(({ slug, title, description }) => (
@@ -134,7 +132,7 @@ export default function Home() {
         <div className="shell home-resources-inner">
           <div>
             <p className="home-kicker">OPEN RESOURCES</p>
-            <h2 id="resources-title">수업을 준비하는<br />과정도 함께 나눕니다.</h2>
+            <h2 id="resources-title">수업을 준비하는 <br />과정도 함께 나눕니다.</h2>
           </div>
           <div className="home-resource-cards">
             <Link href="/materials" className="home-resource-card">
@@ -156,7 +154,7 @@ export default function Home() {
       <section className="home-contact-cta" aria-labelledby="contact-cta-title">
         <div className="shell">
           <p className="home-kicker">LET&apos;S TALK</p>
-          <h2 id="contact-cta-title">다음 교육의 시작을<br />함께 준비해 보세요.</h2>
+          <h2 id="contact-cta-title">다음 교육의 시작을 <br />함께 준비해 보세요.</h2>
           <p>교육 대상과 주제, 희망 일정을 전화로 알려주세요. 수업 방식과 준비 사항을 함께 살펴보겠습니다.</p>
           <a className="home-primary-button" href={siteContact.phoneHref}>전화 상담 <span aria-hidden="true">→</span></a>
         </div>
