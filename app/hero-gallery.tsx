@@ -87,7 +87,7 @@ export default function HeroGallery() {
         </div>
       </div>
       <div className="hero-gallery-tabs" aria-label="사진 선택">
-        {photos.map((photo, index) => <button type="button" key={photo.src} aria-label={`${photo.title} 사진 보기`} aria-pressed={active === index} onClick={() => select(index)}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{photo.title}</button>)}
+        {photos.map((photo, index) => <button type="button" key={photo.src} aria-label={`${photo.title} 사진 보기`} aria-pressed={active === index} onClick={() => select(index)}><span className="hero-gallery-tab-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span className="hero-gallery-tab-label">{photo.title}</span></button>)}
       </div>
     </div>
   );

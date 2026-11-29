@@ -23,11 +23,11 @@ export default function Home() {
         <div className="home-hero-content">
           <p className="home-kicker">HYUNJU EDU LAB · FIELD LEARNING</p>
           <h1 id="hero-title">
-            현장의 질문을,
+            현장의 질문을,{" "}
             <span>오늘의 배움으로 연결합니다.</span>
           </h1>
           <p className="home-hero-copy">
-            학교·교육기관·기업을 위한 안전교육과 AI 활용교육. 최현주 강사가 대상과 현장에 맞는 참여형 수업을 설계합니다.
+            학교·기관·기업을 위한 안전·환경·AI 교육. 최현주 강사가 현장에 맞춰 설계합니다.
           </p>
           <div className="home-hero-actions">
             <Link className="home-primary-button" href="/contact">강의·교육 문의 <span aria-hidden="true">→</span></Link>
