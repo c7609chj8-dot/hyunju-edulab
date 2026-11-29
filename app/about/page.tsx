@@ -12,6 +12,7 @@ const experience = [
   {
     period: "2022년부터",
     role: "㈜한국안전교육 대표이사",
+    designation: "고용노동부·안전보건공단 등록 교육기관",
     description: "기관 운영과 교육·기술·기능계 강의",
   },
   {
@@ -74,10 +75,11 @@ export default function AboutPage() {
         <p className="eyebrow">EXPERIENCE</p>
         <h2 id="experience-title">주요 경력</h2>
         <ul className="experience-list">
-          {experience.map(({ period, role, description }) => (
+          {experience.map(({ period, role, designation, description }) => (
             <li key={period}>
               <p className="program-audience">{period}</p>
               <h3>{role}</h3>
+              {designation && <p className="case-status">{designation}</p>}
               <p>{description}</p>
             </li>
           ))}
