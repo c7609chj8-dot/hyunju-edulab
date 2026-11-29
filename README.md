@@ -210,3 +210,38 @@ npm start
 - 공개 파일: public/images/school-safety-class-privacy-v1.jpg, ai-workshop-privacy-v1.jpg, hero-fire-safety-privacy-v1.jpg, hero-school-session-privacy-v1.jpg, hero-workplace-safety-privacy-v1.jpg, hero-media-practice-privacy-v1.jpg.
 - 히어로·메인 소개·강사 소개·OG/Twitter는 새 파일명을 참조한다. 기존 school-safety-class.jpg와 ai-workshop.jpg도 동일한 처리본으로 교체해 이전 URL을 보호한다. 새 사진의 미처리 공개 사본은 제거했고 원본은 저장소와 공개 폴더 밖에 별도 보존했다.
 - 최종 검증: npm run verify(37개 테스트·린트·운영 빌드·타입 검사) 통과. Chrome 320·390·768·1280·1600px에서 6장 로딩·전체 구도·새 이미지 경로·OG·가로 넘침·기존 링크·전화번호 숨김·키보드·동작 줄이기·자동 전환과 일시정지를 확인했다. 기존 2개 사진 URL과 새 처리본의 바이트 일치도 확인했다.
+
+## 사진 보호 개선 1일차 (2026-11-30)
+
+- 갤러리 23장 전수 점검: 새 처리본 18장, 기존 처리본 재사용 5장. 히어로·소개 대표·공유 이미지의 기존 처리본도 유지한다.
+- 내장 imagegen으로 학생·수강생의 정면·옆얼굴 전체에 강한 국소 흐림을 적용하고, 강사·의상·장비·구도·텍스트를 최대한 보존하도록 지시했다. 포스터 내부의 작은 얼굴도 포함했다. 밀집 사진을 확대 검수해 손으로 가린 옆얼굴 2곳을 추가 보완했다. sharp는 JPEG 형식 변환과 검수용 축소 미리보기에만 사용했다.
+- 원본 24개(미사용 중복 1개 포함)를 공개 폴더·저장소 밖에 백업하고 SHA-256 일치 확인 후 현재 소스에서 제거했다. 갤러리는 버전이 있는 공개 처리본만 참조한다.
+- 이 작업은 현재 운영 소스와 새 배포를 대상으로 한다. 과거 Git 이력·과거 배포·외부 다운로드 사본의 삭제를 의미하지 않는다.
+
+| 갤러리 항목 | 공개 처리본 | 방식 |
+|---|---|---|
+| fieldSafetyBriefing | /images/gallery-privacy-v1/field-safety-briefing.jpg | imagegen 얼굴 흐림 |
+| schoolWorkshop | /images/gallery-privacy-v1/school-workshop.jpg | imagegen 얼굴 흐림 |
+| workplaceSafetyLecture | /images/gallery-privacy-v1/workplace-safety-lecture.jpg | imagegen 얼굴 흐림 |
+| instructorProfile | /images/gallery-privacy-v1/instructor-profile.jpg | imagegen 얼굴 흐림 |
+| classroomScienceSafety | /images/school-safety-class-privacy-v1.jpg | 기존 검수본 재사용 |
+| classroomDisasterLesson | /images/gallery-privacy-v1/classroom-disaster-lesson.jpg | imagegen 얼굴 흐림 |
+| kindergartenTrafficSafety | /images/gallery-privacy-v1/kindergarten-traffic-safety.jpg | imagegen 얼굴 흐림 |
+| workplaceSafetySession | /images/gallery-privacy-v1/workplace-safety-session.jpg | imagegen 얼굴 흐림 |
+| kindergartenFirstAid | /images/gallery-privacy-v1/kindergarten-first-aid.jpg | imagegen 얼굴 흐림 |
+| kindergartenEmergencyTraining | /images/gallery-privacy-v1/kindergarten-emergency-training.jpg | imagegen 얼굴 흐림 |
+| kindergartenDisasterLesson | /images/gallery-privacy-v1/kindergarten-disaster-lesson.jpg | imagegen 얼굴 흐림 |
+| kindergartenSafetyActivity | /images/gallery-privacy-v1/kindergarten-safety-activity.jpg | imagegen 얼굴 흐림 |
+| kindergartenEvacuationLesson | /images/gallery-privacy-v1/kindergarten-evacuation-lesson.jpg | imagegen 얼굴 흐림 |
+| fireEvacuationTraining | /images/gallery-privacy-v1/fire-evacuation-training.jpg | imagegen 얼굴 흐림 |
+| studentSafetyLecture | /images/gallery-privacy-v1/student-safety-lecture.jpg | imagegen 얼굴 흐림 |
+| disasterSafetyAssembly | /images/gallery-privacy-v1/disaster-safety-assembly.jpg | imagegen 얼굴 흐림 |
+| campusSafetyWorkshop | /images/gallery-privacy-v1/campus-safety-workshop.jpg | imagegen 얼굴 흐림 |
+| educationOperations | /images/hero-media-practice-privacy-v1.jpg | 기존 검수본 재사용 |
+| constructionSafetyClass | /images/hero-workplace-safety-privacy-v1.jpg | 기존 검수본 재사용 |
+| schoolSafetyAssembly | /images/hero-school-session-privacy-v1.jpg | 기존 검수본 재사용 |
+| interactiveSafetyClass | /images/gallery-privacy-v1/interactive-safety-class.jpg | imagegen 얼굴 흐림 |
+| fireSafetyQuiz | /images/gallery-privacy-v1/fire-safety-quiz.jpg | imagegen 얼굴 흐림 |
+| fireExtinguisherPractice | /images/hero-fire-safety-privacy-v1.jpg | 기존 검수본 재사용 |
+
+- 검증: npm run verify(테스트 37개·ESLint·운영 빌드·TypeScript) 통과. Chrome 320·390·768·1280px에서 갤러리 23장 디코딩, 처리본 경로, 출강 이력 필터, OG·문의 링크, 가로 넘침·브라우저 오류를 확인했다. 공개 이미지 응답의 바이트가 검수 파일과 일치함을 확인했다.
