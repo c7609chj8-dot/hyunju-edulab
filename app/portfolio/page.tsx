@@ -9,8 +9,8 @@ export default function PortfolioPage() {
     <article className="shell section content-page">
       <p className="eyebrow">PORTFOLIO</p>
       <h1>포트폴리오</h1>
-      <p className="page-lead">교육을 준비하고 연결하는 과정을 소개합니다.</p>
-      <p className="materials-note">현재 공개한 사례는 홈페이지 구축과 교육자료 준비 과정입니다. 실제 강의 운영 실적과 구분해 안내합니다.</p>
+      <p className="page-lead">교육 프로그램을 탐색하는 홈페이지와 수업에 활용할 자료 구성 사례를 소개합니다.</p>
+      <p className="materials-note">홈페이지 구축과 교육자료 구성 사례를 공개합니다. 아래 사례는 출강 실적이 아닌 제작 사례입니다.</p>
       <ul className="program-grid program-grid-detailed section-action">
         {portfolioCases.map((item) => (
           <li key={item.slug} id={item.slug}>
