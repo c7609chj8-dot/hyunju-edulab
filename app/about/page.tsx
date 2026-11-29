@@ -37,6 +37,8 @@ const qualifications = [
   "위험물산업기사",
   "초경량비행조종자",
   "탄소중립 환경교육지도사 1급",
+  "학교안전교육전문강사 (학교안전공제중앙회)",
+  "재난안전강사 (행정안전부·교육부)",
 ];
 
 export default function AboutPage() {
