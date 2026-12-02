@@ -388,9 +388,23 @@ body { color: #142230; background: #f7f8f4; }
   .field-gallery-card--profile { grid-column: span 4; min-height: 25rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .field-gallery-grid.is-ready .field-gallery-card { opacity: 0; transform: translateY(1.5rem) scale(.985); }
-  .field-gallery-grid.is-ready .field-gallery-card.is-visible { animation: field-gallery-reveal .7s cubic-bezier(.2, .72, .2, 1) var(--gallery-delay, 0ms) both; }
+  .field-gallery.is-ready .field-gallery-card { opacity: 0; transform: translateY(1.5rem) scale(.985); }
+  .field-gallery.is-ready .field-gallery-card.is-visible { animation: field-gallery-reveal .7s cubic-bezier(.2, .72, .2, 1) var(--gallery-delay, 0ms) both; }
   @keyframes field-gallery-reveal {
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
 }
+
+/* About: keep credentials before a compact, progressively disclosed gallery. */
+.about-jump-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+.about-jump-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .55rem .9rem; border: 1px solid #8ca8a1; border-radius: 999px; color: #174b46; font-size: .9rem; font-weight: 750; }
+.about-jump-links a:hover { background: #e4f2eb; }
+.about-jump-links a:focus-visible, .field-gallery-more summary:focus-visible { outline: 3px solid #087f76; outline-offset: 3px; }
+.field-gallery-count { margin-top: 1.25rem; color: #456069; font-size: .85rem; }
+.field-gallery-count + .field-gallery-grid { margin-top: 1rem; }
+.field-gallery-more { margin-top: 1.25rem; }
+.field-gallery-more summary { width: fit-content; min-height: 48px; padding: .8rem 1rem; border: 1px solid #42675d; border-radius: .75rem; color: #123f35; background: white; font-weight: 750; cursor: pointer; }
+.field-gallery-close-label { display: none; }
+.field-gallery-more[open] .field-gallery-open-label { display: none; }
+.field-gallery-more[open] .field-gallery-close-label { display: inline; }
+#experience-title, #teaching-history-title, #qualifications-title, #field-gallery-title { scroll-margin-top: 1.5rem; }

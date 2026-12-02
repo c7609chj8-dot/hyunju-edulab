@@ -71,6 +71,12 @@ export default function AboutPage() {
           <figcaption>학생들과 함께하는 안전교육</figcaption>
         </figure>
       </div>
+      <nav className="about-jump-links" aria-label="강사 소개 바로가기">
+        <a href="#experience-title">경력</a>
+        <a href="#teaching-history-title">출강</a>
+        <a href="#qualifications-title">자격</a>
+        <a href="#field-gallery-title">현장</a>
+      </nav>
       <section className="about-section" aria-labelledby="experience-title">
         <p className="eyebrow">EXPERIENCE</p>
         <h2 id="experience-title">주요 경력</h2>
@@ -86,7 +92,6 @@ export default function AboutPage() {
         </ul>
       </section>
       <TeachingHistory galleryHref="#field-gallery-title" />
-      <FieldGallery />
       <section className="about-section" aria-labelledby="qualifications-title">
         <p className="eyebrow">QUALIFICATIONS</p>
         <h2 id="qualifications-title">관련 자격</h2>
@@ -129,6 +134,7 @@ export default function AboutPage() {
           ))}
         </ol>
       </section>
+      <FieldGallery />
       <section className="about-section" aria-labelledby="related-title">
         <h2 id="related-title">자료와 진행 사례</h2>
         <p>교육자료의 학습 목표와 활동 예시, 현재 진행 중인 자료 준비·홈페이지 구축 과정을 살펴보세요.</p>

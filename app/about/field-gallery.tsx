@@ -198,13 +198,32 @@ const galleryItems = [
   },
 ] as const;
 
+const featuredImages = new Set<string>([
+  fieldSafetyBriefing, schoolWorkshop, classroomScienceSafety, kindergartenFirstAid,
+  kindergartenDisasterLesson, constructionSafetyClass, interactiveSafetyClass, fireExtinguisherPractice,
+]);
+const featuredItems = galleryItems.filter((item) => featuredImages.has(item.image));
+const additionalItems = galleryItems.filter((item) => !featuredImages.has(item.image));
+
+type GalleryItem = (typeof galleryItems)[number];
+
+function GalleryCard({ item: { image, alt, category, title, layout }, index }: { item: GalleryItem; index: number }) {
+  return (
+    <li className={`field-gallery-card field-gallery-card--${layout}`} data-gallery-card key={title} style={{ "--gallery-delay": `${(index % 4) * 70}ms` } as CSSProperties}>
+      <figure>
+        <Image src={image} alt={alt} fill sizes={galleryImageSizes[layout]} />
+        <figcaption><p>{category}</p><h3>{title}</h3></figcaption>
+      </figure>
+    </li>
+  );
+}
+
 export default function FieldGallery() {
-  const galleryRef = useRef<HTMLUListElement>(null);
+  const galleryRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const gallery = galleryRef.current;
     if (!gallery || !("IntersectionObserver" in window)) return;
-
     const cards = Array.from(gallery.querySelectorAll<HTMLElement>("[data-gallery-card]"));
     const observer = new IntersectionObserver(
       (entries) => {
@@ -216,43 +235,27 @@ export default function FieldGallery() {
       },
       { rootMargin: "0px 0px -8%", threshold: 0.12 },
     );
-
     cards.forEach((card) => observer.observe(card));
     gallery.classList.add("is-ready");
-
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section className="field-gallery about-section" aria-labelledby="field-gallery-title">
+    <section ref={galleryRef} className="field-gallery about-section" aria-labelledby="field-gallery-title">
       <div className="field-gallery-heading">
-        <div>
-          <p className="eyebrow">FIELD NOTES</p>
-          <h2 id="field-gallery-title">배움이 실제가 되는 교육 현장</h2>
-        </div>
-        <p>
-          산업 현장부터 학교와 유아교육기관까지, 대상의 일상에 맞춰 안전을 함께 보고,
-          듣고, 직접 해보는 시간을 만듭니다.
-        </p>
+        <div><p className="eyebrow">FIELD NOTES</p><h2 id="field-gallery-title">배움이 실제가 되는 교육 현장</h2></div>
+        <p>산업 현장부터 학교와 유아교육기관까지, 대상의 일상에 맞춰 안전을 함께 보고, 듣고, 직접 해보는 시간을 만듭니다.</p>
       </div>
-      <ul ref={galleryRef} className="field-gallery-grid">
-        {galleryItems.map(({ image, alt, category, title, layout }, index) => (
-          <li
-            className={`field-gallery-card field-gallery-card--${layout}`}
-            data-gallery-card
-            key={title}
-            style={{ "--gallery-delay": `${(index % 4) * 70}ms` } as CSSProperties}
-          >
-            <figure>
-              <Image src={image} alt={alt} fill sizes={galleryImageSizes[layout]} />
-              <figcaption>
-                <p>{category}</p>
-                <h3>{title}</h3>
-              </figcaption>
-            </figure>
-          </li>
-        ))}
+      <p className="field-gallery-count">대표 현장 사진 {featuredItems.length}장</p>
+      <ul className="field-gallery-grid" aria-label="대표 현장 사진">
+        {featuredItems.map((item, index) => <GalleryCard item={item} index={index} key={item.image} />)}
       </ul>
+      <details className="field-gallery-more">
+        <summary aria-controls="additional-field-photos"><span className="field-gallery-open-label">현장 사진 더 보기</span><span className="field-gallery-close-label">추가 현장 사진 접기</span> ({additionalItems.length}장)</summary>
+        <ul id="additional-field-photos" className="field-gallery-grid" aria-label="추가 현장 사진">
+          {additionalItems.map((item, index) => <GalleryCard item={item} index={index} key={item.image} />)}
+        </ul>
+      </details>
     </section>
   );
 }
