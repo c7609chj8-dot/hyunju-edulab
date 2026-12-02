@@ -1,5 +1,6 @@
 export const portfolioCases = [
   {
+    kind: "production" as const,
     slug: "website",
     category: "홈페이지 구축",
     title: "현주에듀랩 홈페이지",
@@ -21,6 +22,7 @@ export const portfolioCases = [
   },
   {
     slug: "teaching-materials",
+    kind: "production" as const,
     category: "교육자료 준비",
     title: "초등 환경·교통안전 자료",
     audience: "초등학생 수업을 준비하는 교사·교육 담당자",
@@ -100,3 +102,52 @@ export const teachingHistory = [
     "topic": "임직원·실무자 대상 업무 적용형 AI 활용교육"
   }
 ] as const;
+
+function historyFor(id: (typeof teachingHistory)[number]["id"]) {
+  const history = teachingHistory.find((entry) => entry.id === id);
+  if (!history) throw new Error(`Unknown teaching history: ${id}`);
+  return history;
+}
+
+// 기관명·대상·교육 주제는 공개 출강 이력이다. 아래 구성 예시는 과거 차시의 기록이 아니다.
+export const teachingCases = [
+  {
+    kind: "teaching" as const,
+    slug: "school-safety",
+    category: "학교안전 출강",
+    title: "초등 재난·생활·교통안전 교육",
+    history: historyFor("elementary"),
+    audience: "초등학생",
+    program: "school-safety",
+    summary: "부산 공덕초등학교·문경 점촌북초등학교 등 초등학교 출강 이력과 참여형 안전교육 주제를 소개합니다.",
+    focus: "학생이 일상에서 만나는 안전 상황을 이해하고, 퀴즈와 역할극으로 안전 행동을 생각해보는 교육입니다.",
+    example: ["학년과 학교생활에 맞는 재난·생활·교통 상황 살펴보기", "안전 퀴즈와 역할극으로 상황별 행동 생각하기", "학교와 일상에서 실천할 안전 약속 정리하기"],
+  },
+  {
+    kind: "teaching" as const,
+    slug: "industrial-safety",
+    category: "산업안전 출강",
+    title: "현장 근로자 산업안전·위험성평가 교육",
+    history: historyFor("workplace"),
+    audience: "건설·제조 현장 근로자",
+    program: "industrial-safety",
+    summary: "산청 영록건설·롯데건설 등 기업·현장 출강 이력과 산업안전보건·위험성평가 교육 주제를 소개합니다.",
+    focus: "작업 환경의 위험요인과 예방 행동을 함께 살펴보는 교육입니다. 현장별 작업 유형과 참여자의 경험에 맞춰 주제를 협의합니다.",
+    example: ["작업 상황과 위험요인 살펴보기", "위험 찾기와 예방 조치의 우선순위 토의하기", "현장에 적용할 안전 행동 정리하기"],
+  },
+  {
+    kind: "teaching" as const,
+    slug: "corporate-ai",
+    category: "기업 AI 출강",
+    title: "기업 실무자를 위한 업무 적용형 AI 교육",
+    history: historyFor("business-ai"),
+    audience: "기업 임직원·실무자",
+    program: "ai",
+    summary: "부산 메리츠화재 등 기업 출강 이력과 임직원·실무자 대상 업무 적용형 AI 활용교육 주제를 소개합니다.",
+    focus: "업무에서 AI를 활용할 목적을 정하고 결과를 검토하는 교육입니다. 구체적인 업무와 사용 도구는 상담에서 확인합니다.",
+    example: ["AI 활용 목적과 입력 정보의 공개 가능 범위 점검하기", "개인정보·회사 기밀을 제외한 예시로 업무 문서 초안 만들기", "결과의 정확성을 검토하고 수정·적용 방법 정리하기"],
+  },
+] as const;
+
+export type TeachingCase = (typeof teachingCases)[number];
+export const allPortfolioCases = [...teachingCases, ...portfolioCases];

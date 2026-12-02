@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { portfolioCases } from "../cases";
+import { allPortfolioCases } from "../cases";
+import TeachingCaseDetail from "../teaching-case-detail";
 import { pageMetadata } from "../../seo";
 
 type CasePageProps = { params: Promise<{ slug: string }> };
@@ -9,20 +10,21 @@ type CasePageProps = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return portfolioCases.map(({ slug }) => ({ slug }));
+  return allPortfolioCases.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: CasePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const item = portfolioCases.find((entry) => entry.slug === slug);
+  const item = allPortfolioCases.find((entry) => entry.slug === slug);
   if (!item) notFound();
   return pageMetadata(`/portfolio/${item.slug}`, `${item.title} 사례 | 현주에듀랩`, item.summary);
 }
 
 export default async function CasePage({ params }: CasePageProps) {
   const { slug } = await params;
-  const item = portfolioCases.find((entry) => entry.slug === slug);
+  const item = allPortfolioCases.find((entry) => entry.slug === slug);
   if (!item) notFound();
+  if (item.kind === "teaching") return <TeachingCaseDetail item={item} />;
 
   return (
     <article className="shell section content-page case-detail">
