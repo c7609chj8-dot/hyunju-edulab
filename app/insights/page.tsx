@@ -12,14 +12,14 @@ export default function InsightsPage() {
       <ul className="program-grid program-grid-detailed">
         <li>
           <p className="eyebrow">이용 안내</p>
-          <h2>문의 화면 사용 안내</h2>
-          <p>강의, 교육자료 제작, 디지털 서비스 문의 유형과 필수 입력 항목을 확인할 수 있습니다. 예시 정보로 입력 형식을 확인해 보세요.</p>
-          <Link className="program-link section-action inline-block" href="/contact">문의 화면 보기</Link>
+          <h2>이메일·전화로 교육 문의하기</h2>
+          <p>교육 대상·희망 주제·일정과 회신받을 연락처를 대표 이메일로 보내거나 전화로 상담해 주세요. 홈페이지의 문의 버튼을 누르는 것만으로 접수나 예약이 확정되지는 않습니다.</p>
+          <Link className="program-link section-action inline-block" href="/contact">문의 방법 보기</Link>
         </li>
         <li>
           <p className="eyebrow">자료 소식</p>
-          <h2>초등 교육자료 2종 소개</h2>
-          <p>탄소중립·자원순환과 교통안전의 학습 목표와 활동 예시를 자료실에 정리했습니다. 자료는 제목이나 주제로 검색할 수 있습니다.</p>
+          <h2>안전·환경·AI 교육자료와 학습용 샘플</h2>
+          <p>탄소중립·자원순환, 교통안전, AI 문서 작성 자료를 주제와 분야로 검색할 수 있습니다. 환경 활동지와 AI 실습은 웹 미리보기와 텍스트 다운로드를 제공하며, 실제 출강 교안과 구분한 학습용 샘플입니다.</p>
           <Link className="program-link section-action inline-block" href="/materials">자료 목록 보기</Link>
         </li>
       </ul>

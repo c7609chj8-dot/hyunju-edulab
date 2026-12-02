@@ -138,13 +138,13 @@ export default function Home() {
             <Link href="/materials" className="home-resource-card">
               <span>01</span>
               <h3>교육자료실</h3>
-              <p>탄소중립·자원순환과 교통안전 자료의 학습 목표와 활동 예시를 살펴보세요.</p>
+              <p>안전·환경·AI 교육자료와 환경 활동지·AI 문서 작성 실습 샘플을 살펴보세요.</p>
               <b aria-hidden="true">→</b>
             </Link>
             <Link href="/portfolio" className="home-resource-card">
               <span>02</span>
               <h3>진행 사례</h3>
-              <p>교육자료와 홈페이지를 준비하며 검토하고 있는 과정을 투명하게 소개합니다.</p>
+              <p>학교안전·산업안전·기업 AI 출강 이력과 홈페이지·교육자료 제작 사례를 소개합니다.</p>
               <b aria-hidden="true">→</b>
             </Link>
           </div>
