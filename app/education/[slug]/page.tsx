@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { programs } from "../../programs";
+import { programs, consultationChecklist } from "../../programs";
+import ProgramFacts from "../program-facts";
 import { breadcrumbStructuredData, pageMetadata, serializeStructuredData } from "../../seo";
 
 type ProgramPageProps = { params: Promise<{ slug: string }> };
@@ -37,6 +38,7 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
         <Link className="button" href={`/contact?program=${program.slug}`}>이 교육 강의 의뢰</Link>
         <Link className="program-link inline-flex min-h-11 items-center" href="/about">강사 소개 보기</Link>
       </div>
+      <ProgramFacts program={program} />
       <section className="about-section" aria-labelledby="program-objectives">
         <h2 id="program-objectives">학습 목표</h2>
         <ul className="topic-list">{program.objectives.map((objective) => <li key={objective}>{objective}</li>)}</ul>
@@ -53,13 +55,14 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
       <section className="about-section" aria-labelledby="program-preparation">
         <h2 id="program-preparation">의뢰 전 준비사항</h2>
         <p>{program.preparation}</p>
+        <ul className="topic-list section-action">{consultationChecklist.map((item) => <li key={item}>{item}</li>)}</ul>
       </section>
       <section className="about-section" aria-labelledby="program-faq">
         <h2 id="program-faq">자주 묻는 질문</h2>
         <div className="program-faq">
           <details><summary>교육 시간과 차시는 정해져 있나요?</summary><p>희망 일정과 참여자의 수준에 맞춰 협의합니다. 이 페이지의 교육 흐름은 확정된 시간표가 아닙니다.</p></details>
           <details><summary>기관 상황에 맞게 주제를 조정할 수 있나요?</summary><p>교육 대상, 필요한 주제와 실습 환경을 바탕으로 구성과 준비사항을 사전에 협의합니다.</p></details>
-          <details><summary>여기서 바로 신청이 완료되나요?</summary><p>현재 강의 의뢰 화면은 입력 확인용입니다. 입력 내용은 전송·저장되지 않으며 실제 접수 기능은 준비 중입니다.</p></details>
+          <details><summary>교육은 어떻게 문의하나요?</summary><p>‘이 교육 강의 의뢰’를 누르면 선택한 교육 주제와 함께 문의 안내로 이동합니다. 대표 이메일 또는 전화로 상담하며, 일정과 교육 구성은 협의 후 확정합니다. 이 페이지에서 자동으로 접수되거나 예약이 확정되지는 않습니다.</p></details>
         </div>
       </section>
       <section className="about-section" aria-labelledby="program-related">

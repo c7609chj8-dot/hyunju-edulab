@@ -1,0 +1,10 @@
+.facts { width: 100%; max-width: 52rem; margin-top: 1rem; border-collapse: collapse; table-layout: fixed; font-size: .95rem; line-height: 1.75; }
+.facts caption { margin-bottom: .75rem; color: #49635d; font-size: .85rem; text-align: left; }
+.facts th, .facts td { padding: 1rem; border-top: 1px solid #cfddd7; border-bottom: 1px solid #cfddd7; vertical-align: top; text-align: left; overflow-wrap: anywhere; }
+.facts th { width: 7.5rem; background: #e9f2eb; color: #174b46; font-weight: 750; word-break: keep-all; }
+.facts td { background: #fff; color: #273f3a; }
+@media (max-width: 35.999rem) {
+  .facts { font-size: .9rem; }
+  .facts th, .facts td { padding: .75rem .65rem; }
+  .facts th { width: 5.2rem; font-size: .85rem; }
+}
