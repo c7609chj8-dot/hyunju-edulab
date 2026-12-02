@@ -38,7 +38,7 @@ export default function MaterialsSearch() {
           maxLength={100}
           aria-describedby="materials-search-help"
           onChange={(event) => updateSearch(event.target.value, category)}
-          placeholder="예: 교통안전, 자원순환"
+          placeholder="예: 교통안전, 자원순환, AI"
         />
         <button
           type="button"
@@ -60,12 +60,12 @@ export default function MaterialsSearch() {
       <p className="materials-count" role="status">검색 결과 {results.length}건</p>
       {results.length > 0 ? (
         <ul className="program-grid program-grid-detailed">
-          {results.map(({ slug, title, category: categoryLabel, audience, description }) => (
+          {results.map(({ slug, title, category: categoryLabel, audience, description, hasSample }) => (
             <li key={slug}>
               <p className="eyebrow">{categoryLabel} · {audience}</p>
               <h2><Link className="program-link" href={`/materials/${slug}${materialSearchSuffix(query, category)}`}>{title}</Link></h2>
               <p>{description}</p>
-              <p className="case-status">웹 소개 공개 · 원본 미제공</p>
+              <p className="case-status">{hasSample ? "웹 미리보기 · 텍스트 샘플 다운로드" : "웹 소개 공개 · 원본 미제공"}</p>
             </li>
           ))}
         </ul>

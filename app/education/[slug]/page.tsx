@@ -67,6 +67,9 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
       </section>
       <section className="about-section" aria-labelledby="program-related">
         <h2 id="program-related">관련 정보</h2>
+        {(program.slug === "environment" || program.slug === "ai") && (
+          <p className="section-action"><Link className="program-link inline-flex min-h-11 items-center" href={program.slug === "environment" ? "/materials/carbon-neutrality" : "/materials/ai-document-practice"}>학습용 샘플 미리보기·다운로드</Link></p>
+        )}
         <ul className="case-links">{program.relatedLinks.map(({ href, label }) => <li key={href}><Link className="program-link inline-flex min-h-11 items-center" href={href}>{label}</Link></li>)}</ul>
       </section>
     </article>

@@ -27,6 +27,7 @@ export default function DigitalPage() {
             <div className="about-actions section-action">
               <Link className="button" href={`/contact?service=${service.slug}`}>{service.title} 의뢰</Link>
               <Link className="program-link inline-flex min-h-11 items-center" href={service.relatedHref}>{service.relatedLabel}</Link>
+              {service.slug === "ai" && <Link className="program-link inline-flex min-h-11 items-center" href="/materials/ai-document-practice">AI 문서 작성 실습 샘플 보기</Link>}
             </div>
           </li>
         ))}
@@ -44,7 +45,7 @@ export default function DigitalPage() {
         <div className="program-faq">
           <details><summary>개인정보가 포함된 자료를 보내야 하나요?</summary><p>초기 범위 검토에는 개인정보를 제거한 예시만 준비해 주세요. 비밀번호나 서비스 비밀키는 문의 내용에 입력하지 마세요.</p></details>
           <details><summary>유료 도구나 운영 비용도 포함되나요?</summary><p>도구 구독·도메인·호스팅·외부 연동 비용과 유지관리 범위는 사전 협의 항목입니다.</p></details>
-          <details><summary>의뢰 버튼을 누르면 접수되나요?</summary><p>선택한 서비스의 문의 유형을 표시하는 입력 확인 화면으로 이동합니다. 현재 입력 내용은 전송·저장되지 않으며 실제 접수는 준비 중입니다.</p></details>
+          <details><summary>의뢰 버튼을 누르면 접수되나요?</summary><p>선택한 서비스를 표시한 문의 안내로 이동합니다. 대표 이메일 또는 전화로 상담하며, 버튼을 누르는 것만으로 문의가 접수되거나 예약이 확정되지는 않습니다.</p></details>
         </div>
       </section>
       <div className="section-action">

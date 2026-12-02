@@ -1,6 +1,7 @@
 export const materials = [
   {
     slug: "carbon-neutrality",
+    hasSample: true,
     title: "초등 탄소중립·자원순환 편",
     category: "환경교육",
     categoryId: "environment",
@@ -16,6 +17,7 @@ export const materials = [
   },
   {
     slug: "traffic-safety",
+    hasSample: false,
     title: "초등 교통안전 탐험대",
     category: "학교안전",
     categoryId: "school-safety",
@@ -28,5 +30,18 @@ export const materials = [
       "횡단 상황에서 위험 요소를 살피고 안전한 행동을 설명합니다.",
     ],
     activity: "횡단보도와 주차 차량이 있는 상황을 보고 위험 요소를 찾은 뒤, 보행자와 관찰자 역할을 나누어 연습합니다.",
+  },
+  {
+    slug: "ai-document-practice",
+    hasSample: true,
+    title: "AI 업무 안내문 작성·검토 실습",
+    category: "AI 활용교육",
+    categoryId: "ai",
+    programSlug: "ai",
+    audience: "기업 실무자·교육 담당자 및 AI 활용 입문자",
+    description: "가상 교육 안내를 바탕으로 AI 요청문을 작성하고, 안내문 초안의 누락·추가 정보와 표현을 점검합니다.",
+    topics: ["AI", "인공지능", "프롬프트", "업무 문서", "안내문", "결과 검토"],
+    objectives: ["목적·입력 정보·출력 형식을 포함한 AI 요청문을 작성합니다.", "작성된 초안이 입력 정보와 일치하는지 확인하고 수정합니다."],
+    activity: "개인정보가 없는 가상 안내 정보를 읽고 요청문을 작성합니다. 작성 예시와 입력문을 비교해 근거 없는 추가 내용과 빠진 조건을 점검합니다.",
   },
 ];

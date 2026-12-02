@@ -35,7 +35,7 @@ export const portfolioCases = [
     ],
     result: "자료 2종의 소개, 학습 목표와 활동 예시를 교육자료실에서 확인할 수 있습니다.",
     status: "학습 목표·활동 예시 공개",
-    limitation: "학습 목표와 활동 예시를 공개하며 원본 파일 다운로드는 제공하지 않습니다. 실제 수업 실시 결과나 학습 효과를 검증한 사례는 아닙니다.",
+    limitation: "학습 목표와 활동 예시를 공개합니다. 자원순환 자료에는 홈페이지용으로 새로 작성한 학습용 텍스트 샘플을 추가했으며 실제 출강 교안은 제공하지 않습니다. 실제 수업 실시 결과나 학습 효과를 검증한 사례는 아닙니다.",
     links: [
       { href: "/materials/carbon-neutrality", label: "탄소중립·자원순환 자료 소개" },
       { href: "/materials/traffic-safety", label: "교통안전 자료 소개" },

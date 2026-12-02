@@ -1,6 +1,7 @@
 export const materialCategories = [
   { value: "environment", label: "환경교육" },
   { value: "school-safety", label: "학교안전" },
+  { value: "ai", label: "AI 활용교육" },
 ];
 
 type SearchValues = { getAll(name: string): string[] };

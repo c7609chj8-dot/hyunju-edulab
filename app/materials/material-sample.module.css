@@ -1,0 +1,4 @@
+.sections { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.card { border: 1px solid #d5e4e1; border-radius: 0.75rem; padding: clamp(1rem, 3vw, 1.5rem); background: #fff; }
+.card h3 { margin: 0 0 0.75rem; }
+.text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; margin: 0; }
