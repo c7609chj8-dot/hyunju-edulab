@@ -9,6 +9,17 @@ export function vercelProtectionCookie(cookies: string | null): string | undefin
   if (!cookie || cookie.length > 8192 || !/^_vercel_jwt=[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(cookie)) return;
   return cookie;
 }
+
+export function rateLimitRequest(request: Request, configuredHost?: string): Request {
+  const sourceHost = new URL(request.url).hostname;
+  const host = configuredHost?.trim() || sourceHost;
+  // Only the current host or this project's established production domain.
+  if (host !== sourceHost && host !== "hyunjulab.com") throw new Error("unavailable");
+  const cookie = host === sourceHost ? vercelProtectionCookie(request.headers.get("cookie")) : undefined;
+  return new Request(`https://${host}/`, {
+    headers: { host, "x-real-ip": request.headers.get("x-real-ip") || "", ...(cookie ? { cookie } : {}) },
+  });
+}
 export function phoneConfiguration(environment: Record<string, string | undefined>): PhoneConfig | null {
   const phone = environment.CONTACT_PHONE_NUMBER?.trim();
   const secret = environment.TURNSTILE_SECRET_KEY?.trim();

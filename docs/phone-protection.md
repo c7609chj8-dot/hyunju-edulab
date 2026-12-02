@@ -7,6 +7,7 @@
 - 표시한 값은 브라우저 저장소·쿠키에 보관하지 않고 5분 또는 pagehide 때 제거. 인증 후에만 tel 링크 생성.
 - API 응답은 no-store, CDN no-store, noindex. 인증 토큰·IP·전화번호를 앱 로그에 기록하지 않음.
 - 브라우저 API 요청은 same-origin 자격 증명을 사용해 Vercel Preview 배포 보호를 유지한다. 같은 호스트의 Vercel 제한 SDK에는 배포 보호용 `_vercel_jwt` 쿠키만 선별 전달한다. 회원 쿠키·Authorization은 전달하지 않으며, 쿠키를 전화번호 공개 인증 근거로 사용하지 않는다.
+- 보호된 Preview에서 SDK 내부 요청이 막히는 경우 `PHONE_RATE_LIMIT_HOST=hyunjulab.com`으로 같은 프로젝트의 공개 제한 엔드포인트를 사용한다. 이때 방문자 쿠키는 전혀 전달하지 않는다. 전화번호·Turnstile 토큰·키도 제한 서비스에 보내지 않는다. 현재 호스트 및 확인된 운영 도메인 외의 대상은 거부한다.
 - 인증 설정, Vercel 제한 규칙 또는 서비스가 없으면 실패로 처리하고 번호를 반환하지 않음.
 
 ## 무료 도구와 필요한 설정
@@ -22,6 +23,7 @@ Cloudflare Turnstile Free와 기존 Vercel Hobby의 무료 제한 범위를 우�
    - TURNSTILE_SECRET_KEY: 실제 위젯 secret. Secret 유형.
    - NEXT_PUBLIC_TURNSTILE_SITE_KEY: 같은 위젯의 공개 site key.
    - PHONE_REVEAL_ALLOWED_HOSTS: hyunjulab.com. Preview는 별도 정확한 호스트를 지정.
+   - PHONE_RATE_LIMIT_HOST: hyunjulab.com. 기존 같은 프로젝트의 제한 엔드포인트이며 운영 홈페이지 코드를 수정하지 않는다.
    - PHONE_REVEAL_ENABLED: 규칙과 인증 준비 전 false. 준비 후 true.
 3. Vercel Firewall에서 기존 규칙과 무료 한도 사용 여부를 확인한다.
    - Hobby의 rate-limit 규칙은 프로젝트당 1개이므로 기존 규칙을 덮어쓰지 않는다.

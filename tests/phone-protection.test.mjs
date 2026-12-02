@@ -1,6 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createPhoneHandler, phoneConfiguration, vercelProtectionCookie } from "../app/phone-protection/handler.ts";
+import { createPhoneHandler, phoneConfiguration, vercelProtectionCookie, rateLimitRequest } from "../app/phone-protection/handler.ts";
+
+test("project-wide limiter never receives visitor credentials across hosts", () => {
+  const incoming = new Request("https://preview.example/api/contact-phone?private=value", {headers:{"x-real-ip":"192.0.2.1",cookie:"_vercel_jwt=a.b.c; sb-session=private",authorization:"Bearer private"}});
+  const shared = rateLimitRequest(incoming, "hyunjulab.com");
+  assert.equal(shared.url, "https://hyunjulab.com/");
+  assert.deepEqual([...shared.headers], [["host", "hyunjulab.com"], ["x-real-ip", "192.0.2.1"]]);
+  assert.equal(rateLimitRequest(incoming).headers.get("cookie"), "_vercel_jwt=a.b.c");
+  for (const host of ["attacker.example", "127.0.0.1", "hyunjulab.com/path", "hyunjulab.com:443", "https://hyunjulab.com"]) {
+    assert.throws(()=>rateLimitRequest(incoming, host));
+  }
+});
 
 test("only a bounded Vercel protection JWT can reach the same-host limiter", () => {
   assert.equal(vercelProtectionCookie("sb-session=private; _vercel_jwt=header.payload.signature; unrelated=private"), "_vercel_jwt=header.payload.signature");

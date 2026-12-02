@@ -1,7 +1,7 @@
 import "server-only";
 import { isIP } from "node:net";
 import { checkRateLimit } from "@vercel/firewall";
-import { phoneConfiguration, vercelProtectionCookie } from "./handler";
+import { phoneConfiguration, rateLimitRequest } from "./handler";
 
 export function phoneConfig() {
   const config = phoneConfiguration(process.env);
@@ -16,13 +16,9 @@ export async function phoneRateLimit(request: Request) {
     if (process.env.VERCEL_ENV === "preview") console.warn("phone_reveal_platform_context_unavailable");
     throw new Error("unavailable");
   }
-  const url = new URL(request.url);
-  // The SDK calls this same host. Pass only Vercel's deployment protection cookie,
-  // never membership cookies or Authorization, to keep protected previews usable.
-  const cookie = vercelProtectionCookie(request.headers.get("cookie"));
-  const rateRequest = new Request(request.url, {
-    headers: { host: url.host, "x-real-ip": ip, ...(cookie ? { cookie } : {}) },
-  });
+  // Preview can use the same project's public rate-limit endpoint, without
+  // weakening deployment protection or forwarding any visitor credentials.
+  const rateRequest = rateLimitRequest(request, process.env.PHONE_RATE_LIMIT_HOST);
   try {
     return await checkRateLimit("edulab-phone-reveal", { request: rateRequest, timeout: 5000 });
   } catch (error) {
