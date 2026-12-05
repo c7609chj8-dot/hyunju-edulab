@@ -147,6 +147,17 @@ export default function Home() {
               <p>학교안전·산업안전·기업 AI 출강 이력과 홈페이지·교육자료 제작 사례를 소개합니다.</p>
               <b aria-hidden="true">→</b>
             </Link>
+            <a
+            href="https://safety-report-web-nine.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="home-resource-card"
+          >
+            <span>03</span>
+            <h3>AI 안전 점검 리포트</h3>
+            <p>현장 사진 업로드·번호 마커·위험성 점수 산정 및 PDF 저장 실습 도구를 실행합니다.</p>
+            <b aria-hidden="true">→</b>
+          </a>
           </div>
         </div>
       </section>
@@ -162,3 +173,46 @@ export default function Home() {
     </div>
   );
 }
+
+<div style={{ maxWidth: 1120, margin: "24px auto 40px", padding: "0 16px" }}>
+  <div
+    style={{
+      background: "#f8fafc",
+      border: "1px solid #cbd5e1",
+      borderLeft: "5px solid #1e3a5f",
+      borderRadius: 12,
+      padding: "18px 22px",
+      display: "flex",
+      justifyContent: "space-between",
+      alignItems: "center",
+      flexWrap: "wrap",
+      gap: 12,
+    }}
+  >
+    <div>
+      <strong style={{ display: "block", color: "#1e3a5f", fontSize: "1rem" }}>
+        AI 안전 점검 및 위험성 평가 리포트
+      </strong>
+      <span style={{ color: "#475569", fontSize: "0.88rem" }}>
+        현장 사진 업로드·번호 마커·위험성 점수 산정 및 PDF 저장 실습 도구
+      </span>
+    </div>
+    <a
+      href="https://safety-report-web-nine.vercel.app"
+      target="_blank"
+      rel="noopener noreferrer"
+      style={{
+        display: "inline-block",
+        padding: "10px 18px",
+        background: "#1e3a5f",
+        color: "#ffffff",
+        textDecoration: "none",
+        borderRadius: 8,
+        fontWeight: 700,
+        fontSize: "0.9rem",
+      }}
+    >
+      리포트 앱 열기 →
+    </a>
+  </div>
+</div>
